@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .focus-halo:focus-within {
+            box-shadow: rgba(13, 110, 253, 0.16) 0px 0px 0px 2.56469px;
+        }
+
+        .button-primary-active:active {
+            transform: scale(0.98);
+            transition-duration: 200ms;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3e8",
+                        "secondary-container": "#aff0d5",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#6f7a70",
+                        "surface-tint": "#0c6c40",
+                        "inverse-surface": "#2d3135",
+                        "surface-raised": "#e8f0fe",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#94d4ba",
+                        "tertiary-container": "#00681f",
+                        "on-secondary-container": "#306f5a",
+                        "surface-dim": "#d7dadf",
+                        "outline-variant": "#bec9bf",
+                        "surface-container-high": "#e5e8ee",
+                        "surface-bright": "#f7f9ff",
+                        "primary-fixed-dim": "#84d8a2",
+                        "inverse-primary": "#84d8a2",
+                        "surface-muted": "#ffffff",
+                        "primary-fixed": "#9ff5bc",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005317",
+                        "text-tertiary": "#004c39",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#00522e",
+                        "primary-container": "#00673b",
+                        "on-primary-container": "#8de3ab",
+                        "on-surface": "#181c20",
+                        "border-muted": "#1d9336",
+                        "inverse-on-surface": "#eef1f6",
+                        "on-surface-variant": "#3f4941",
+                        "on-secondary-fixed": "#002117",
+                        "tertiary-fixed-dim": "#6fde76",
+                        "surface-container": "#ebeef3",
+                        "primary": "#004d2a",
+                        "on-error-container": "#93000a",
+                        "text-primary": "#212529",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#8bfb8f",
+                        "tertiary": "#004d15",
+                        "on-tertiary-container": "#79e87f",
+                        "surface-primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#08513d",
+                        "surface-container-highest": "#e0e3e8",
+                        "secondary-fixed": "#aff0d5",
+                        "on-tertiary-fixed": "#002105",
+                        "on-background": "#181c20",
+                        "background": "#f7f9ff",
+                        "text-secondary": "#00673b",
+                        "surface-container-low": "#f1f4f9",
+                        "on-primary-fixed": "#00210f",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9ff",
+                        "secondary": "#2a6954"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "s5": "16px",
+                        "s6": "24px",
+                        "s1": "6px",
+                        "s3": "10px",
+                        "margin-page": "24px",
+                        "s2": "8px",
+                        "s4": "12px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-base": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-base": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col">
+    <!-- Top Navigation Bar (Static Shell) -->
+    <main class="flex-grow flex items-center justify-center px-margin-page py-s6">
+        <div class="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Side: Brand Visual & Messaging -->
+            <div class="hidden lg:block space-y-s6">
+                <div class="relative rounded-xl overflow-hidden aspect-video shadow-lg">
+                    <img alt="Paradise HR Workspace" class="object-cover w-full h-full"
+                        data-alt="A high-end, modern gym facility with premium equipment, floor-to-ceiling windows, and elegant interior design. The atmosphere is professional and sophisticated, incorporating natural wood textures and subtle green accents that reflect the Paradise HR brand's commitment to wellness and professional growth."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAVmv8Kaajenr9atw47BzAp4U2vWhL0LKwFMTgul_z5zsipTWJmk9y-8Axdpy0lSWf3d07T0DmDyeTMWocFqdLVX-YOWc0lLuyR9J8Egn_zQSr4AZPBO6ySTauTggFnSkQqKb6uQ6t4_fGP0HLq_aWrP6NRbJqQM6hMPJ9jnwYJmn_92oNsRAgcXIirnl8wC3kNOajDfkZLCa_v5Z7-CBSLlLKTHnhRI3X46CC4rI2jFVtWyt-9ZsrpnWxR2dtTlYo6aGfnX7hC2MF" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+                </div>
+                <div>
+                    <h2 class="font-display text-display text-primary mb-s2">Nâng tầm quản trị nhân sự</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Hệ thống chuyên nghiệp giúp doanh nghiệp tối ưu hóa quy trình tuyển dụng, chấm công và quản lý
+                        hiệu suất lao động.
+                    </p>
+                </div>
+            </div>
+            <!-- Right Side: Login Form -->
+            <div class="flex justify-center">
+                <div class="w-full max-w-md bg-white border border-outline-variant p-s6 md:p-10 rounded-xl shadow-sm">
+                    <div class="mb-s6">
+                        <h1 class="font-headline-md text-headline-md text-on-surface mb-s1">Chào mừng trở lại</h1>
+                        <p class="font-label-md text-label-md text-on-surface-variant">Vui lòng nhập thông tin để truy
+                            cập hệ thống.</p>
+                    </div>
+                    <form id="login-form" class="space-y-s5">
+                        <!-- Username/Email Input -->
+                        <div class="space-y-s1">
+                            <label class="font-label-md text-label-md text-on-surface block" for="email">Tên đăng nhập hoặc Email</label>
+                            <div class="relative focus-halo rounded-lg">
+                                <span
+                                    class="material-symbols-outlined absolute left-s3 top-1/2 -translate-y-1/2 text-outline-variant">person</span>
+                                <input
+                                    class="w-full pl-10 pr-s4 py-s3 bg-surface-container-lowest border border-outline-variant focus:border-border-muted rounded-lg outline-none transition-all font-body-base text-body-base"
+                                    id="email" placeholder="admin hoặc email..." type="text" required />
+                            </div>
+                        </div>
+                        <!-- Password Input -->
+                        <div class="space-y-s1">
+                            <label class="font-label-md text-label-md text-on-surface block" for="password">Mật
+                                khẩu</label>
+                            <div class="relative focus-halo rounded-lg">
+                                <span
+                                    class="material-symbols-outlined absolute left-s3 top-1/2 -translate-y-1/2 text-outline-variant">lock</span>
+                                <input
+                                    class="w-full pl-10 pr-s4 py-s3 bg-surface-container-lowest border border-outline-variant focus:border-border-muted rounded-lg outline-none transition-all font-body-base text-body-base"
+                                    id="password" placeholder="••••••••" type="password" required />
+                            </div>
+                        </div>
+                        <p id="error-msg" class="text-sm text-error hidden">Tài khoản hoặc mật khẩu không chính xác!</p>
+                        <!-- Actions Row -->
+                        <div class="flex items-center justify-between py-s2">
+                            <label class="flex items-center gap-s2 cursor-pointer group">
+                                <input
+                                    class="w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-primary"
+                                    type="checkbox" />
+                                <span
+                                    class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Ghi
+                                    nhớ đăng nhập</span>
+                            </label>
+                            <a class="font-label-md text-label-md text-text-secondary hover:underline" href="#">Quên mật
+                                khẩu?</a>
+                        </div>
+                        <!-- Login Button -->
+                        <button
+                            class="w-full py-s4 bg-primary-container text-white font-bold rounded-lg shadow-sm hover:opacity-95 transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 button-primary-active"
+                            type="submit">
+                            Đăng nhập
+                        </button>
+                    </form>
+                    <!-- Divider -->
+                    <div class="relative my-s6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-outline-variant"></div>
+                        </div>
+                        <div class="relative flex justify-center text-label-sm">
+                            <span class="bg-white px-s3 text-on-surface-variant">Hoặc tiếp tục với</span>
+                        </div>
+                    </div>
+                    <!-- Social Login -->
+                    <div class="grid grid-cols-2 gap-s4 mb-s6">
+                        <button
+                            class="flex items-center justify-center gap-s2 py-s3 border border-outline-variant rounded-lg hover:bg-surface-raised transition-all">
+                            <img alt="Google" class="w-5 h-5"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqMC2MzGCdJb97QWRqV3EwndLDYtEBwBvUeUcGOX_8nyTMZVNYGauorCWN-Z4iDCHGpxvbnhszP5GA1430K7TIXEEhyAYuqzIqbVIjw4Ew1sz9aWJe_QB22x-HPgWZ9QBi_M89Q56aDV0UVoG4dpgrrR_oLFjmOGo-B7E-1FfcHnKfOkSjUXtEpG-Vmvt_5k0CslHKHVLFj0yfpkgNkso7DWwKCQGWq17gS2ROfE8B66LJndGrXpHbJBEJLoV9X7ip72Jtx0qZlQUZ" />
+                            <span class="font-label-md">Google</span>
+                        </button>
+                        <button
+                            class="flex items-center justify-center gap-s2 py-s3 border border-outline-variant rounded-lg hover:bg-surface-raised transition-all">
+                            <span class="material-symbols-outlined text-on-surface">person</span>
+                            <span class="font-label-md">SSO</span>
+                        </button>
+                    </div>
+                    <!-- Footer Link -->
+                    <div class="text-center">
+                        <p class="font-label-md text-label-md text-on-surface-variant">
+                            Chưa có tài khoản?
+                            <a class="text-text-secondary font-bold hover:underline ml-1" href="#">Đăng ký ngay</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer (Shared Component) -->
+    <script>
+        // Check if already logged in
+        if (localStorage.getItem('auth_token')) {
+            window.location.href = 'Admin.html';
+        }
+
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-msg');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            // Hiệu ứng loading
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Đang đăng nhập...';
+            errorMsg.classList.add('hidden');
+
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        ten_dang_nhap: email, // BE dùng ten_dang_nhap, FE input là email
+                        mat_khau: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Lưu Token và thông tin User
+                    localStorage.setItem('auth_token', result.data.token);
+                    localStorage.setItem('user_info', JSON.stringify(result.data.user));
+                    
+                    window.location.href = 'Admin.html';
+                } else {
+                    errorMsg.innerText = result.message || 'Tài khoản hoặc mật khẩu không chính xác!';
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorMsg.innerText = 'Không thể kết nối tới máy chủ. Vui lòng thử lại sau!';
+                errorMsg.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Đăng nhập';
+            }
+        });
+    </script>
+</body>
+</html>
